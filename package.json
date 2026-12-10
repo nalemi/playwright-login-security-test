@@ -1,0 +1,23 @@
+{
+  "name": "playwright-login-security-tests",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test tests/ui",
+    "test:security": "playwright test --grep @security",
+    "test:study": "playwright test --config=study-owasp-top10/playwright.config.ts",
+    "demo-app": "node demo-app/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^20.19.43",
+    "dotenv": "^16.6.1",
+    "typescript": "^5.9.3"
+  },
+  "description": "Suíte de testes E2E e de segurança (OWASP) para fluxos de login com Playwright + TypeScript",
+  "license": "MIT"
+}
