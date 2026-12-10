@@ -8,8 +8,13 @@ Suíte de testes automatizados com **Playwright + TypeScript** para fluxos de
 login, cobrindo testes **funcionais (UI)** e **de segurança (OWASP Top 10)**:
 injection, força bruta / rate limiting e headers HTTP de segurança.
 
-O projeto é **autocontido**: inclui uma aplicação de demonstração
-(`demo-app/`) que o Playwright sobe sozinho, então basta clonar e rodar.
+Os testes funcionais rodam em **sites públicos feitos para praticar
+automação** ([the-internet](https://the-internet.herokuapp.com/login),
+[SauceDemo](https://www.saucedemo.com/) e
+[Practice Test Automation](https://practicetestautomation.com/practice-test-login/)).
+Os testes de segurança rodam numa **aplicação de demonstração local**
+(`demo-app/`) que o Playwright sobe sozinho, já que não se ataca sistema de
+terceiros sem autorização.
 Todas as rotas e credenciais são configuráveis por variável de ambiente, então
 a mesma suíte pode apontar para qualquer sistema com um login parecido.
 
@@ -29,6 +34,8 @@ a mesma suíte pode apontar para qualquer sistema com um login parecido.
   (`test-results/relatorio-resumo.md`) além do HTML report.
 - **Estudo OWASP A03**: servidor propositalmente vulnerável que **prova** um
   bypass de login por SQL Injection, como contraponto à suíte principal.
+- **Page Object genérico para qualquer site**: adicionar um site novo é só
+  incluir seletores e credenciais em `domain/publicSites/publicSites.ts`.
 - **CI no GitHub Actions** com upload do relatório.
 
 ## Estrutura
@@ -42,7 +49,8 @@ pageFlows/           # orquestra ações completas (ex.: "logar")
 pageAsserts/         # verificações de resultado
 fixtures/            # injeção de dependência (Playwright fixtures)
 tests/
-  ui/                # login via navegador
+  public-sites/      # login em sites públicos de prática (data-driven)
+  ui/                # login via navegador na demo-app
   api/               # injection e brute force na API JSON
   form/              # injection e brute force no login form + CSRF
   security/          # headers HTTP e cookies
@@ -54,6 +62,7 @@ utils/               # tags e reporter customizado
 
 | Suíte | Tipo | OWASP | O que verifica |
 |---|---|---|---|
+| `tests/public-sites/PublicLogin.spec.ts` | Funcional (sites públicos) | — | login válido, senha errada, usuário inexistente e usuário bloqueado em 3 sites de prática |
 | `tests/ui/Login.spec.ts` | Funcional | — | sucesso, senha errada, email não cadastrado, campos vazios, mostrar senha |
 | `tests/api/LoginInjection.spec.ts` | Segurança | A03 | SQLi, NoSQLi e XSS nos campos email/senha: sem bypass, sem 500, sem vazamento interno |
 | `tests/api/BruteForce.spec.ts` | Segurança | A07 | bloqueio (HTTP 429) após tentativas seguidas de senha errada |
@@ -71,7 +80,9 @@ npm install
 npx playwright install chromium
 
 npm test                 # suíte completa (sobe a demo-app automaticamente)
-npm run test:ui          # só os testes de UI
+npm run test:public      # só os sites públicos (precisa de internet)
+npm run test:local       # tudo menos os sites públicos (roda offline)
+npm run test:ui          # só os testes de UI da demo-app
 npm run test:security    # só os testes com a tag @security
 npm run test:study       # exemplo didático de SQL Injection
 npm run report           # abre o relatório HTML

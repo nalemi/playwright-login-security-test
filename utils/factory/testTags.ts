@@ -6,4 +6,5 @@ export const tag = {
   alternativeFlow: '@alternativeFlow',
   regression: '@regression',
   security: '@security',
+  publicSite: '@publicSite',
 } as const

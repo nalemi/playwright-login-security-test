@@ -10,7 +10,9 @@
     "test:study": "playwright test --config=study-owasp-top10/playwright.config.ts",
     "demo-app": "node demo-app/server.mjs",
     "typecheck": "tsc --noEmit",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:public": "playwright test tests/public-sites",
+    "test:local": "playwright test --grep-invert @publicSite"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
